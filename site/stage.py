@@ -25,8 +25,11 @@ for p in SITE.iterdir():
     else:
         shutil.copy2(p, ZIEL / p.name)
 
-for ordner in ("app", "wireframes"):
-    shutil.copytree(WURZEL / ordner, ZIEL / ordner)
+shutil.copytree(WURZEL / "app", ZIEL / "app")
+# Von den Wireframes wird nur die Preisseite samt Stylesheet und Bildern gebraucht; die übrigen Entwürfe bleiben im Repo, nicht im Netz.
+shutil.copytree(WURZEL / "wireframes", ZIEL / "wireframes", ignore=shutil.ignore_patterns(
+    "home.html", "detail.html", "collection.html", "landing.html", "onboarding.html", "profile.html",
+    "scan.html", "scan-results.html", "index.html", "DESIGN-SYSTEM.md"))
 
 (ZIEL / "robots.txt").write_text("""User-agent: *
 Allow: /
