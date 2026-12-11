@@ -22,8 +22,8 @@ form.addEventListener("submit", async (e) => {
   const password = document.getElementById("password").value;
   const password2 = document.getElementById("password2").value;
 
-  if (password.length < 6) {
-    errorEl.textContent = "Das Passwort muss mindestens 6 Zeichen haben.";
+  if (!(password.length >= 10 && /[a-z]/.test(password) && /[A-Z]/.test(password) && /\d/.test(password) && /[^A-Za-z0-9]/.test(password))) {
+    errorEl.textContent = "Das Passwort braucht mindestens 10 Zeichen: Groß- und Kleinbuchstaben, eine Ziffer und ein Sonderzeichen.";
     return;
   }
   if (password !== password2) {

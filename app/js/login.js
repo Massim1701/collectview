@@ -33,9 +33,16 @@ function credentials() {
   };
 }
 
-function validate({ email, password }) {
+/** Gleiche Regel wie in Supabase: mind. 10 Zeichen mit Klein-, Großbuchstaben, Ziffer und Sonderzeichen. */
+function passwordOk(pw) {
+  return pw.length >= 10 && /[a-z]/.test(pw) && /[A-Z]/.test(pw) && /\d/.test(pw) && /[^A-Za-z0-9]/.test(pw);
+}
+
+function validate({ email, password }, mode) {
   if (!email) return "Bitte gib deine E-Mail-Adresse ein.";
-  if (password.length < 6) return "Das Passwort muss mindestens 6 Zeichen haben.";
+  // Anmelden: nur auf leer pruefen, bestehende Konten duerfen aeltere, kuerzere Passwoerter haben.
+  if (mode !== "sign-up") return password ? null : "Bitte gib dein Passwort ein.";
+  if (!passwordOk(password)) return t("login_pw_rule");
   return null;
 }
 
@@ -44,7 +51,7 @@ async function submit(mode) {
   noteEl.textContent = "";
 
   const creds = credentials();
-  const problem = validate(creds);
+  const problem = validate(creds, mode);
   if (problem) {
     errorEl.textContent = problem;
     document.getElementById(creds.email ? "password" : "email").focus();
