@@ -12,6 +12,7 @@ on:
       - 'site/**'
       - 'app/**'
       - 'wireframes/**'
+      - 'functions/**'
       - '.forgejo/workflows/website-deploy.yml'
   workflow_dispatch:
 
