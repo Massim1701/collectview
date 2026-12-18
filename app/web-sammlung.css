@@ -1,0 +1,134 @@
+/* =====================================================================
+   web-sammlung.css – Neuer Look der Sammlung (nur Web-App, Entwurf).
+
+   Gilt nur auf collection.html (body.seite-sammlung) und nur im Theme
+   Porzellan. Ändert ausschließlich die Darstellung: kein Markup, kein JS,
+   keine Daten. Die native App zeigt die Sammlung nicht und lädt diese
+   Datei nie.
+
+   Was sich ändert:
+   - Desktop: breiteres Layout statt schmaler Handy-Spalte.
+   - Cover als Raster statt Listenzeilen (dieselben Zeilen, nur anders gesetzt).
+   - Gesamtwert als großer Kopf, Werkzeugleiste ruhig und einzeilig.
+   ===================================================================== */
+
+/* ===== Breite ===== */
+.seite-sammlung .shell{ max-width:1080px; padding-left:clamp(18px,4vw,44px); padding-right:clamp(18px,4vw,44px); }
+.seite-sammlung .collection-head{ margin-left:calc(-1 * clamp(18px,4vw,44px)); margin-right:calc(-1 * clamp(18px,4vw,44px)); padding-left:clamp(18px,4vw,44px); padding-right:clamp(18px,4vw,44px); }
+.seite-sammlung .collection-head::after{ margin-left:calc(-1 * clamp(18px,4vw,44px)); margin-right:calc(-1 * clamp(18px,4vw,44px)); }
+
+/* ===== Titel ===== */
+.seite-sammlung .page-title{
+  font-size:clamp(40px,7vw,68px) !important;
+  margin:clamp(30px,6vw,56px) 0 clamp(18px,3vw,28px) !important;
+}
+
+/* ===== Gesamtwert: großer Kopf statt kleinem Kasten ===== */
+.seite-sammlung .value-summary{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:clamp(20px,3.5vw,32px) clamp(20px,3.5vw,36px); margin-bottom:clamp(14px,2.5vw,22px);
+}
+.seite-sammlung .value-summary-row{ align-items:flex-end; }
+.seite-sammlung .value-summary-amount{
+  font-size:clamp(40px,8vw,72px); font-weight:300; letter-spacing:-.05em; line-height:1;
+  color:var(--text);
+}
+.seite-sammlung .value-summary-hint{ font-size:14px; margin-top:12px; color:var(--text-muted); }
+.seite-sammlung .value-disclaimer{ font-size:12.5px; color:var(--text-muted); margin-top:18px; padding-top:14px; max-width:60ch; }
+
+/* ===== Suche, Filter, Werkzeuge ===== */
+.seite-sammlung .search-bar{ height:52px; border-radius:999px; background:var(--surface); border:1px solid var(--border-strong); padding:0 20px; font-size:16px; }
+.seite-sammlung .search-bar:focus-within{ border-color:var(--text); box-shadow:0 0 0 3px var(--accent-soft); }
+.seite-sammlung .chip-row{ margin-top:14px; padding-bottom:2px; }
+.seite-sammlung .chip{ min-height:40px; padding:0 18px; border-radius:999px; font-size:14px; font-weight:600; white-space:nowrap; }
+.seite-sammlung .toolbar{ flex-wrap:wrap; margin:16px 0 8px; gap:10px 14px; }
+.seite-sammlung .toolbar .result-count{ font-size:14px; font-weight:600; color:var(--text-muted); }
+.seite-sammlung .toolbar > div{ flex-wrap:wrap; justify-content:flex-end; }
+.seite-sammlung .toolbar .btn-secondary,
+.seite-sammlung .toolbar .sort-select{
+  height:40px !important; min-height:40px; padding:0 16px !important; font-size:14px !important;
+  font-weight:600; white-space:nowrap; border-radius:999px;
+}
+.seite-sammlung .toolbar .sort-select{ background:var(--surface); border:1px solid var(--border-strong); color:var(--text); }
+
+/* ===== Cover-Raster ===== */
+.seite-sammlung #grid{
+  display:grid; flex-direction:unset;
+  grid-template-columns:repeat(auto-fill,minmax(168px,1fr));
+  gap:clamp(22px,3vw,34px) clamp(16px,2.4vw,26px);
+  padding-top:30px; /* Platz unter dem weichen Auslauf des fixierten Kopfes */
+}
+.seite-sammlung .alpha-heading{
+  grid-column:1 / -1; margin:clamp(14px,2.5vw,26px) 0 0;
+  padding-bottom:10px; border-bottom:1px solid var(--border);
+  font-size:26px; line-height:1; color:var(--text);
+}
+.seite-sammlung .alpha-heading:first-child{ margin-top:0; }
+
+.seite-sammlung .list-card{
+  position:relative; display:flex; flex-direction:column; align-items:stretch; gap:12px;
+  padding:0; margin:0 !important; background:none; border:0; border-radius:0;
+  text-decoration:none; color:inherit; transform:none !important;
+}
+.seite-sammlung a.list-card:hover{ border:0; transform:none !important; }
+.seite-sammlung .list-card .cover{
+  width:100% !important; height:auto !important; flex:none !important; aspect-ratio:1;
+  border-radius:16px; transition:transform .2s ease, box-shadow .2s ease;
+}
+.seite-sammlung .list-card:hover .cover,
+.seite-sammlung .list-card:focus-visible .cover{ transform:translateY(-3px); box-shadow:0 16px 28px -18px rgba(14,14,16,.45); }
+.seite-sammlung .list-card > div:not(.cover){ padding:0 2px; }
+.seite-sammlung .list-card-title{
+  font-size:16px; font-weight:700; letter-spacing:-.02em; line-height:1.25;
+  white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.seite-sammlung .list-card-sub{
+  font-size:13.5px; line-height:1.4; margin-top:4px; color:var(--text-muted);
+  white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.seite-sammlung .list-card .chev{ display:none; }
+
+/* Mehrfach vorhanden: Marke links oben auf dem Cover */
+.seite-sammlung .qty-badge{
+  position:absolute; top:10px; left:10px; z-index:2; margin:0;
+  background:var(--text); color:#fff; border-radius:999px; padding:3px 10px;
+  font-size:13px; font-weight:700; line-height:1.4;
+}
+
+/* Verkaufstext: runder Knopf rechts oben auf dem Cover.
+   Mit Maus erst beim Darüberfahren, auf Touch-Geräten immer sichtbar. */
+.seite-sammlung .sale-icon-btn{
+  position:absolute; top:10px; right:10px; z-index:2; margin:0;
+  width:40px; height:40px; border-radius:50%;
+  background:rgba(255,255,255,.94); border:1px solid var(--border); color:var(--text);
+  display:inline-flex; align-items:center; justify-content:center;
+  opacity:0; transition:opacity .15s ease, background .15s ease;
+}
+.seite-sammlung .list-card:hover .sale-icon-btn,
+.seite-sammlung .list-card:focus-within .sale-icon-btn,
+.seite-sammlung .sale-icon-btn:focus-visible{ opacity:1; }
+.seite-sammlung .sale-icon-btn:hover{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+@media (hover:none){ .seite-sammlung .sale-icon-btn{ opacity:1; } }
+
+/* ===== Leere Zustände ===== */
+.seite-sammlung #grid-message{ padding-top:clamp(20px,5vw,56px); }
+
+/* ===== Handy: zwei Spalten ===== */
+@media (max-width:520px){
+  /* Der Kopf bleibt oben stehen – auf dem Handy etwas kompakter, damit die Cover Platz haben */
+  .seite-sammlung .search-bar{ height:46px; }
+  .seite-sammlung .chip-row{ margin-top:10px; }
+  .seite-sammlung .chip{ min-height:36px; padding:0 14px; }
+  .seite-sammlung .toolbar{ margin:10px 0 4px; }
+  .seite-sammlung .toolbar .btn-secondary,
+  .seite-sammlung .toolbar .sort-select{ height:36px !important; min-height:36px; padding:0 13px !important; }
+  .seite-sammlung #grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 14px; }
+  .seite-sammlung .list-card-title{ font-size:15px; }
+  .seite-sammlung .toolbar > div{ width:100%; justify-content:flex-start; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .seite-sammlung .list-card .cover,
+  .seite-sammlung .sale-icon-btn{ transition:none; }
+  .seite-sammlung .list-card:hover .cover{ transform:none; }
+}
