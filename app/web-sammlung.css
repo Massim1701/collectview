@@ -68,9 +68,9 @@
 .seite-sammlung .list-card{
   position:relative; display:flex; flex-direction:column; align-items:stretch; gap:12px;
   padding:0; margin:0 !important; background:none; border:0; border-radius:0;
-  text-decoration:none; color:inherit; transform:none !important;
+  text-decoration:none; color:inherit; transform:none;
 }
-.seite-sammlung a.list-card:hover{ border:0; transform:none !important; }
+.seite-sammlung a.list-card:hover{ border:0; transform:none; }
 .seite-sammlung .list-card .cover{
   width:100% !important; height:auto !important; flex:none !important; aspect-ratio:1;
   border-radius:16px; transition:transform .2s ease, box-shadow .2s ease;
@@ -131,4 +131,76 @@
   .seite-sammlung .list-card .cover,
   .seite-sammlung .sale-icon-btn{ transition:none; }
   .seite-sammlung .list-card:hover .cover{ transform:none; }
+}
+
+/* =====================================================================
+   Schicht 2: nostalgisch und modern
+   Plattenladen-Gefühl nur über Schrift, Farbe und Bewegung (keine Grafik):
+   - Big Shoulders Display (Etikett/Plakat) für Wert, Buchstaben, Marken
+   - IBM Plex Mono (Katalognummer) für die Zeile Format/Jahr
+   - dunkle Wertkarte mit Minze, gelber Aufkleber für "×3"
+   Beide Schriften liegen lokal unter vendor/fonts/.
+   ===================================================================== */
+.seite-sammlung{ --amber:#F2B544; --amber-ink:#2E1D00; --nacht:#121214; --etikett:'Big Shoulders Display','Bricolage Grotesque',system-ui,sans-serif; --katalog:'IBM Plex Mono',ui-monospace,Menlo,monospace; }
+
+/* Wertkarte: dunkel, Zahl wie ein Etikett */
+.seite-sammlung .value-summary{ background:var(--nacht); border:0; color:#F3F3F0; }
+.seite-sammlung .value-summary-amount{
+  font-family:var(--etikett); font-weight:800; color:var(--accent);
+  font-size:clamp(60px,12vw,120px); line-height:.88; letter-spacing:.01em;
+}
+.seite-sammlung .value-summary-hint{
+  font-family:var(--katalog); font-size:13px; letter-spacing:.02em; color:#D2D2D8; margin-top:16px;
+}
+.seite-sammlung .value-disclaimer{ color:#B4B4BC; border-top:1px solid rgba(255,255,255,.16); }
+.seite-sammlung .value-summary .btn-secondary{ color:#fff; border-color:rgba(255,255,255,.45); }
+.seite-sammlung .value-summary .btn-secondary:hover{ color:var(--accent-ink); background:var(--accent); border-color:var(--accent); }
+
+/* Buchstaben-Trenner wie Reiter im Plattenkasten */
+.seite-sammlung .alpha-heading{
+  display:flex; align-items:center; gap:16px; border-bottom:0; padding-bottom:0;
+  font-family:var(--etikett); font-weight:800; font-size:clamp(44px,7vw,64px); line-height:.9; letter-spacing:.01em;
+  color:var(--text);
+}
+.seite-sammlung .alpha-heading::after{ content:""; flex:1; height:2px; background:var(--text); transform:translateY(4px); }
+
+/* Cover wie Plattenhüllen: kleinerer Radius, weicher Schatten, leicht kippen */
+.seite-sammlung .list-card .cover{
+  border-radius:6px;
+  box-shadow:0 1px 1px rgba(14,14,16,.14), 0 14px 22px -16px rgba(14,14,16,.55);
+}
+.seite-sammlung .list-card:hover .cover,
+.seite-sammlung .list-card:focus-visible .cover{
+  transform:translateY(-5px) rotate(-1.2deg);
+  box-shadow:0 1px 1px rgba(14,14,16,.14), 0 22px 28px -16px rgba(14,14,16,.6);
+}
+
+/* Titel kräftig, darunter Katalogzeile in Mono */
+.seite-sammlung .list-card-title{ font-size:16.5px; }
+.seite-sammlung .list-card-sub{ font-family:var(--katalog); font-size:12px; letter-spacing:0; line-height:1.5; color:#55555C; -webkit-line-clamp:3; }
+
+/* "×3": gelber Preisaufkleber */
+.seite-sammlung .qty-badge{
+  background:var(--amber); color:var(--amber-ink); border-radius:7px; padding:2px 11px 1px;
+  font-family:var(--etikett); font-weight:800; font-size:20px; line-height:1.15; letter-spacing:.02em;
+  transform:rotate(-6deg); box-shadow:0 2px 0 rgba(14,14,16,.22);
+}
+
+/* Aktiver Filter: schwarz mit Minze, besser lesbar und kräftiger als Minze auf Weiß */
+.seite-sammlung .chip.active{ background:var(--text); border-color:var(--text); color:#fff; }
+.seite-sammlung .chip.active .chip-count{ color:var(--accent); opacity:1; }
+
+/* Einblenden: Cover kommen nacheinander herein */
+@keyframes cv-rein{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+.seite-sammlung .list-card{ animation:cv-rein .55s cubic-bezier(.2,.7,.2,1) both; }
+.seite-sammlung .list-card:nth-child(6n+2){ animation-delay:.04s; }
+.seite-sammlung .list-card:nth-child(6n+3){ animation-delay:.08s; }
+.seite-sammlung .list-card:nth-child(6n+4){ animation-delay:.12s; }
+.seite-sammlung .list-card:nth-child(6n+5){ animation-delay:.16s; }
+.seite-sammlung .list-card:nth-child(6n+6){ animation-delay:.2s; }
+@media (prefers-reduced-motion:reduce){ .seite-sammlung .list-card{ animation:none; } }
+
+@media (max-width:520px){
+  .seite-sammlung .alpha-heading{ font-size:44px; }
+  .seite-sammlung .qty-badge{ font-size:18px; }
 }
